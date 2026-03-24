@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da palavra</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="Pergunta">
+        <h1>Jogo das palavras</h1>
+        <p>Adivinhe As Cartas Do Clash Royale</p>
+        <div id="dicas"></div>
+
+            <button onclick="iniciarJogo()">iniciar</button>
+    </div>
+
+       <script>
+        const palavras = ["zap", "caçador", "mago de gelo"];
+        const dicas = ["Dica 1: Reseta tropas de dano continuo", "Dica 2: Excelente contra tanques e tropas aéreas","Dica 3: Melhor carta para controle e defesa"];
+        for (x = 0; x < dicas.length; x++){
+         document.getElementById("dicas").innerHTML += dicas[x] + "<br>";
+        }
+   
+        function iniciarJogo() {
+            var tentativas = 1
+            let y = 0
+            while (y < palavras.length) { 
+                while(tentativas <= 3) {
+                    var resposta = prompt("Tentativas:" + tentativas + "\n" + dicas[y] + " |Digite a palavra: ")
+                    if(resposta == palavras [y]){
+                        alert("Você acerto")
+                        break
+                    } else {
+                        alert("Você errou")
+                        tentativas++;
+                    }
+                    if (tentativas == 4) {
+                        alert("Suas tentativas acabaram")
+                    }
+                }
+                tentativas = 1
+                y++
+            }
+        }
+    </script>
+</body>
+</html>
